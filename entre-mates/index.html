@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Mates | Mates premium</title>
+<style>
+  :root{
+    --negro:#161616;
+    --gris:#f5f5f5;
+    --linea:#e5e5e5;
+    --suave:#7a7a7a;
+    --verde:#1e7a46;
+    --wsp:#25a244;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--negro);background:#fff;font-size:14px;line-height:1.45}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  ul{list-style:none}
+
+  /* ---------- header ---------- */
+  .head{border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:20}
+  .head-in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo img{height:58px;width:auto;display:block}
+  .head-der{display:flex;align-items:center;gap:26px}
+  .inicio{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:6px 0;box-shadow:inset 0 -2px 0 transparent}
+  .inicio:hover{box-shadow:inset 0 -2px 0 var(--negro)}
+  .cart-btn{background:none;border:0;cursor:pointer;position:relative;padding:4px 6px}
+  .cart-btn svg{width:26px;height:26px;display:block}
+  .cart-btn b{position:absolute;top:-4px;right:-6px;background:var(--negro);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+  /* ---------- contenido ---------- */
+  .wrap{max-width:1320px;margin:0 auto;padding:22px 24px 10px}
+  .migas{font-size:12.5px;color:var(--suave);margin-bottom:14px}
+  .migas a:hover{text-decoration:underline}
+  h1{font-size:30px;font-weight:700;margin-bottom:18px}
+
+  .barra{display:flex;align-items:center;gap:16px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:12px 0;margin-bottom:24px}
+  #btn-filtros{display:flex;align-items:center;gap:8px;border:1px solid var(--negro);background:#fff;padding:10px 18px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  #btn-filtros:hover{background:var(--negro);color:#fff}
+  #btn-filtros svg{width:16px;height:16px}
+  #n-filtros{background:var(--negro);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 5px}
+  #btn-filtros:hover #n-filtros{background:#fff;color:var(--negro)}
+  #cuenta{color:var(--suave)}
+  .orden{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .orden label{color:var(--suave)}
+  .orden select{border:1px solid var(--linea);padding:9px 12px;background:#fff;font-size:14px;min-width:210px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:36px 22px}
+  .card{display:flex;flex-direction:column}
+  .card .foto{aspect-ratio:4/5;background:var(--gris);position:relative;overflow:hidden;cursor:pointer}
+  .card .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .card:hover .foto img{transform:scale(1.04)}
+  .labels{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;z-index:2}
+  .lbl{font-size:11.5px;padding:3px 9px;border-radius:3px;color:#fff;background:var(--verde);font-weight:600}
+  .card h3{font-size:14px;font-weight:400;margin:12px 0 6px;cursor:pointer;min-height:40px}
+  .card h3:hover{text-decoration:underline}
+  .p-lista{font-size:18px;font-weight:700}
+  .p-transf{font-size:13px;margin-top:2px}
+  .p-transf b{color:var(--verde)}
+  .p-cuotas{font-size:12.5px;color:var(--suave)}
+  .p-nota{font-size:12.5px;color:var(--suave)}
+  .card .espacio{flex:1;min-height:12px}
+  .btn-add{border:1px solid var(--negro);background:#fff;color:var(--negro);padding:11px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .btn-add:hover{background:var(--negro);color:#fff}
+  .btn-comprar{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:13px;margin-top:9px;color:var(--negro)}
+
+  .mas{text-align:center;margin:44px 0 20px}
+  .mas button{border:1px solid var(--negro);background:#fff;padding:13px 34px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+  .mas button:hover{background:var(--negro);color:#fff}
+  .sin{padding:40px 0;color:var(--suave)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--negro);color:#d4d4d4;margin-top:50px}
+  .f-in{max-width:1320px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+  footer h5{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+  footer li{margin:6px 0;font-size:14px}
+  footer a:hover,footer button.lnk:hover{text-decoration:underline}
+  footer button.lnk{background:none;border:0;color:inherit;font-size:14px;cursor:pointer;padding:0}
+  .copy{border-top:1px solid #333;text-align:center;padding:16px;font-size:12.5px;color:#999}
+
+  /* ---------- fondo oscuro ---------- */
+  .velo{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+  .velo.on{opacity:1;pointer-events:auto}
+
+  /* ---------- panel de filtros ---------- */
+  #filtros{position:fixed;top:0;left:0;height:100%;width:min(380px,100%);background:#fff;z-index:70;transform:translateX(-102%);
+    transition:transform .28s;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(0,0,0,.2)}
+  #filtros.on{transform:none}
+  .fl-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linea)}
+  .fl-head h2{font-size:16px;text-transform:uppercase;letter-spacing:1.5px}
+  .fl-head button{background:none;border:0;font-size:28px;cursor:pointer;line-height:1}
+  .fl-body{flex:1;overflow-y:auto;padding:4px 22px 20px}
+  .f-grupo{border-bottom:1px solid var(--linea);padding:18px 0}
+  .f-grupo:last-child{border-bottom:0}
+  .f-grupo h4{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:12px}
+  .f-grupo li{margin:8px 0}
+  .f-grupo li button{background:none;border:0;cursor:pointer;font-size:14.5px;color:var(--negro);text-align:left;padding:0}
+  .f-grupo li button:hover{text-decoration:underline}
+  .f-grupo li button.on{font-weight:700}
+  .f-grupo li small{color:var(--suave)}
+  .f-ver{background:none;border:0;cursor:pointer;font-size:13px;text-decoration:underline;margin-top:8px;padding:0}
+  .fl-pie{padding:16px 22px;border-top:1px solid var(--linea);display:grid;gap:12px;text-align:center}
+  .f-borrar{background:none;border:0;cursor:pointer;font-size:13px;text-decoration:underline}
+  #cerrar-filtros{background:var(--negro);color:#fff;border:0;padding:15px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+  #cerrar-filtros:hover{background:#333}
+
+  /* ---------- ficha del producto ---------- */
+  #detalle{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%);width:min(900px,94vw);max-height:92vh;overflow:auto;background:#fff;
+    z-index:60;opacity:0;pointer-events:none;transition:all .2s;display:grid;grid-template-columns:1fr 1fr}
+  #detalle.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .d-foto{background:var(--gris);min-height:360px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .d-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;
+    background:rgba(22,22,22,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2;transition:background .15s}
+  .gal-nav:hover{background:var(--negro)}
+  .gal-prev{left:12px}
+  .gal-next{right:12px}
+  .gal-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(22,22,22,.72);color:#fff;
+    font-size:12px;padding:3px 10px;border-radius:12px;z-index:2;letter-spacing:.5px}
+  .d-info{padding:26px 26px 22px;display:flex;flex-direction:column}
+  .d-info h2{font-size:20px;line-height:1.25;font-weight:600;margin-bottom:6px;padding-right:24px}
+  .d-precio{font-size:26px;font-weight:700;margin-bottom:10px}
+  .d-desc{color:var(--suave);margin-bottom:12px}
+  .specs{margin-bottom:12px}
+  .specs li{padding:5px 0;border-bottom:1px solid var(--linea)}
+  .opc{margin-bottom:11px}
+  .opc-t{font-size:13px;color:var(--suave);margin-bottom:6px}
+  .opc-t b{color:var(--negro);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--linea);background:#fff;padding:6px 12px;cursor:pointer;font-size:13px}
+  .chip:hover{border-color:var(--negro)}
+  .chip.on{border-color:var(--negro);background:var(--negro);color:#fff}
+  .dot{width:26px;height:26px;border-radius:50%;border:1px solid #bbb;cursor:pointer;padding:0;box-shadow:inset 0 0 0 3px #fff}
+  .dot.on{outline:2px solid var(--negro);outline-offset:1px}
+  .d-compra{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+  .qty{display:flex;border:1px solid var(--linea)}
+  .qty button{width:36px;border:0;background:none;cursor:pointer;font-size:18px}
+  .qty span{width:30px;text-align:center;align-self:center}
+  .d-compra .add{flex:1;background:var(--negro);color:#fff;border:0;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:600;padding:14px}
+  .d-compra .add:hover{background:#333}
+  .x{position:absolute;top:8px;right:14px;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;z-index:3}
+
+  /* ---------- carrito ---------- */
+  #carrito{position:fixed;top:0;right:0;height:100%;width:min(410px,100%);background:#fff;z-index:70;transform:translateX(102%);
+    transition:transform .28s;display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+  #carrito.on{transform:none}
+  .c-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linea)}
+  .c-head h2{font-size:16px;text-transform:uppercase;letter-spacing:1.5px}
+  .c-head button{background:none;border:0;font-size:28px;cursor:pointer;line-height:1}
+  #lista{flex:1;overflow-y:auto;padding:4px 22px}
+  .vacio{text-align:center;color:var(--suave);margin-top:50px}
+  .linea{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--linea);align-items:start}
+  .linea .mini{width:64px;height:80px;background:var(--gris);overflow:hidden}
+  .linea .mini img{width:100%;height:100%;object-fit:cover;display:block}
+  .linea h4{font-size:13.5px;font-weight:600;line-height:1.3}
+  .linea .var{font-size:12.5px;color:var(--suave)}
+  .linea .sub{font-weight:700;margin-top:3px}
+  .linea .cant{display:flex;gap:6px;align-items:center;margin-top:7px}
+  .linea .cant button{width:24px;height:24px;border:1px solid var(--linea);background:#fff;cursor:pointer}
+  .linea .quitar{background:none;border:0;color:#b3402a;font-size:12px;text-decoration:underline;cursor:pointer}
+  .c-pie{padding:18px 22px;border-top:1px solid var(--linea)}
+  .total{display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin-bottom:14px}
+  #pedir{width:100%;background:var(--wsp);color:#fff;border:0;padding:15px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+  #pedir:hover{background:#1d8a39}
+  #pedir:disabled{background:#b5b5b5;cursor:default}
+
+  #aviso{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--negro);color:#fff;padding:12px 22px;font-size:14px;transition:transform .25s;z-index:90}
+  #aviso.on{transform:translate(-50%,0)}
+
+  @media(max-width:860px){
+    .head-in{padding:8px 16px}
+    .logo img{height:48px}
+    .wrap{padding:18px 16px 10px}
+    h1{font-size:26px}
+    #detalle{grid-template-columns:1fr}
+    .d-foto{aspect-ratio:1/1;min-height:0}
+  }
+  @media(max-width:640px){
+    .barra{flex-wrap:wrap;gap:10px}
+    .orden{margin-left:0;width:100%}
+    .orden select{flex:1;min-width:0}
+    #cuenta{margin-left:auto}
+    .grid{grid-template-columns:repeat(2,1fr);gap:28px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <a href="#" class="logo" id="logo"><img src="img/logo.png" alt="Entre Mates - Mates premium"></a>
+    <div class="head-der">
+      <a href="#" class="inicio" id="inicio">Inicio</a>
+      <button class="cart-btn" id="abrir" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <b id="n-cart">0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="migas"><a href="#" id="miga-inicio">Inicio</a> &nbsp;.&nbsp; <span id="miga">Todos los productos</span></div>
+  <h1 id="titulo">Todos los productos</h1>
+
+  <div class="barra">
+    <button id="btn-filtros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+      Filtros <span id="n-filtros"></span>
+    </button>
+    <span id="cuenta"></span>
+    <div class="orden">
+      <label for="orden">Ordenar por</label>
+      <select id="orden">
+        <option value="dest">Destacado</option>
+        <option value="menor">Precio: menor a mayor</option>
+        <option value="mayor">Precio: mayor a menor</option>
+        <option value="az">A - Z</option>
+        <option value="za">Z - A</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="mas" id="mas"><button id="btn-mas">Mostrar más productos</button></div>
+</div>
+
+<footer>
+  <div class="f-in">
+    <div><h5>Categorías</h5><ul id="f-cats"></ul></div>
+    <div><h5>Contactanos</h5>
+      <ul>
+        <li><a href="https://wa.me/5491168028499" target="_blank" rel="noopener">WhatsApp: 11 6802-8499</a></li>
+        <li><a href="https://instagram.com/entremates_arg" target="_blank" rel="noopener">Instagram: @entremates_arg</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">Entre Mates 2026 · Página de demostración</div>
+</footer>
+
+<div class="velo" id="velo"></div>
+
+<aside id="filtros" aria-label="Filtros">
+  <div class="fl-head"><h2>Filtros</h2><button id="x-filtros" aria-label="Cerrar filtros">×</button></div>
+  <div class="fl-body">
+    <div class="f-grupo">
+      <h4>Categorías</h4>
+      <ul id="cats"></ul>
+    </div>
+    <div class="f-grupo" id="g-tipo" style="display:none">
+      <h4 id="t-tipo">Tipo</h4>
+      <ul id="tipos"></ul>
+      <button class="f-ver" id="ver-tipos">Ver todos</button>
+    </div>
+  </div>
+  <div class="fl-pie">
+    <button class="f-borrar" id="limpiar">Borrar filtros</button>
+    <button id="cerrar-filtros">Cerrar filtros</button>
+  </div>
+</aside>
+
+<div id="detalle">
+  <button class="x" id="cerrar-det" aria-label="cerrar">×</button>
+  <div class="d-foto" id="d-foto"></div>
+  <div class="d-info">
+    <h2 id="d-nombre"></h2>
+    <div class="d-precio" id="d-precio"></div>
+    <p class="d-desc" id="d-desc"></p>
+    <ul class="specs" id="d-specs"></ul>
+    <div class="opc" id="d-tams"></div>
+    <div class="opc" id="d-colores"></div>
+    <div id="d-extras"></div>
+    <div class="d-compra">
+      <div class="qty"><button id="q-menos">-</button><span id="q-num">1</span><button id="q-mas">+</button></div>
+      <button class="add" id="d-add">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+
+<aside id="carrito">
+  <div class="c-head"><h2>Carrito de compras</h2><button id="cerrar-cart" aria-label="cerrar">×</button></div>
+  <div id="lista"></div>
+  <div class="c-pie">
+    <div class="total"><span>Total</span><span id="total">$0,00</span></div>
+    <button id="pedir">Pedir por WhatsApp</button>
+  </div>
+</aside>
+<div id="aviso"></div>
+
+<script>
+// whatsapp del local: codigo de pais + numero, sin + ni espacios
+var WHATSAPP = "5491168028499";
+
+// Las fotos estan en la carpeta img/ (nombre = campo "foto"). Para cambiar una, reemplazar el archivo.
+var COLORES = {"Negro":"#161616", "Bordó":"#7a1020", "Marrón":"#7a4a22", "Rosa":"#f08cc0", "Blanco":"#ffffff"};
+
+var CATS = ["Mates", "Bombillas", "Grabados", "Accesorios", "Yerbas"];
+var productos = [];
+function nuevo(o){ o.id = productos.length + 1; productos.push(o); }
+
+// textos que se repiten
+var CAL = "Calabaza natural seleccionada", CUERO = "Forrado en cuero vacuno de alta calidad";
+
+/* ---------------- MATES ---------------- */
+nuevo({cat:"Mates", tipo:"Algarrobo", nombre:"Imperial Premium Doble Virola", foto:"p15-1",
+  fotos:["p15-1-2","p15-1-3","p15-1-4","p15-1-5","p15-1-6","p15-1-7"], precio:45000, pago:true,
+  bullets:["Madera de algarrobo seleccionada","Brillo excepcional por su doble pulido","Virola de alpaca","Fleje de alpaca cincelado"]});
+nuevo({cat:"Mates", tipo:"Algarrobo", nombre:"Imperial Premium", foto:"p15-2",
+  fotos:["p15-2-2","p15-2-3"], precio:40000, pago:true,
+  bullets:["Madera de algarrobo seleccionada","Brillo excepcional por su doble pulido","Virola de alpaca","Fleje de alpaca cincelado"]});
+nuevo({cat:"Mates", tipo:"Algarrobo", nombre:"Camionero Premium", foto:"p16-1",
+  fotos:["p16-1-2","p16-1-3","p16-1-4","p16-1-5"], precio:28000, pago:true,
+  bullets:["Madera de algarrobo seleccionada","Virola de acero","Brillo"]});
+nuevo({cat:"Mates", tipo:"Imperiales", nombre:"Imperial Negro con Virola de Alpaca", foto:"p17-1",
+  fotos:["p17-1-2","p17-1-3","p17-1-4","p17-1-5","p17-1-6","p17-1-7","p17-1-8","p17-1-9","p17-1-10","p17-1-11"],
+  colorFotos:{"Negro":0,"Marrón":6,"Rosa":10,"Blanco":10}, precio:44500, pago:true,
+  bullets:[CAL, CUERO, "Fleje de alpaca cincelado", "Base reforzada"], colores:["Negro","Bordó","Marrón","Rosa","Blanco"]});
+nuevo({cat:"Mates", tipo:"Imperiales", nombre:"Imperial Cuero Croco", foto:"p17-2",
+  fotos:["p17-2-2","p17-2-3","p17-2-4"], precio:56000, pago:true,
+  bullets:[CAL, CUERO, "Fleje de alpaca cincelado", "Base reforzada"], colores:["Negro","Marrón"]});
+nuevo({cat:"Mates", tipo:"Imperiales con base", nombre:"Imperial Negro Base y Bolitas Premium", foto:"p18-1",
+  fotos:["p18-1-2","p18-1-3"], precio:56000, pago:true,
+  bullets:[CAL, CUERO, "Fleje de alpaca", "Base reforzada con bolitas de bronce"], colores:["Negro","Bordó"]});
+nuevo({cat:"Mates", tipo:"Imperiales con base", nombre:"Imperial Repujado Negro con Base y Bolitas", foto:"p18-2",
+  fotos:["p18-2-2","p18-2-3","p18-2-4","p18-2-5","p18-2-6"],
+  colorFotos:{"Negro":0,"Marrón":3}, precio:62500, pago:true,
+  bullets:[CAL, CUERO, "Fleje de acero", "Base reforzada con alpaca y bolitas de bronce"], colores:["Negro","Marrón"]});
+nuevo({cat:"Mates", tipo:"Imperiales con base", nombre:"Imperial Negro con Base de Alpaca", foto:"p19-1",
+  fotos:["p19-1-2","p19-1-3"], precio:54500, pago:true,
+  bullets:[CAL, "Forrado en cuero vacuno alta calidad", "Fleje de alpaca cincelado", "Base reforzada de alpaca"], colores:["Negro","Marrón"]});
+nuevo({cat:"Mates", tipo:"Repujados", nombre:"Imperial Cuero Croco con Base y Bolitas", foto:"p20-1",
+  fotos:["p20-1-2","p20-1-3","p20-1-4","p20-1-5","p20-1-6"], precio:62500, pago:true,
+  bullets:[CAL, "Cuero croco diseñado a mano", "Cincelado en acero de alta calidad", "Base reforzada con bolitas de bronce"], colores:["Negro","Bordó"]});
+nuevo({cat:"Mates", tipo:"Repujados", nombre:"Imperial Repujado Roma", foto:"p20-2",
+  fotos:["p20-2-2","p20-2-3"], precio:59000, pago:true,
+  bullets:[CAL, CUERO, "Labrado a mano", "Virola de alpaca", "Base 100% alpaca"], colores:["Negro","Bordó"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Mate Torpedo Negro", foto:"p21-1",
+  fotos:["p21-1-2"], precio:39000, pago:true,
+  bullets:[CAL, CUERO, "Virola de acero", "Base reforzada"], colores:["Negro","Bordó","Marrón"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Torpedo Base y Bolita", foto:"p21-2", precio:59000, pago:true,
+  bullets:[CAL, CUERO, "Labrado a mano", "Virola de alpaca", "Base de alpaca y bolitas de bronce"], colores:["Negro","Bordó","Marrón"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Torpedo Cuero Labrado", foto:"p22-1",
+  fotos:["p22-1-2","p22-1-3","p22-1-4"], precio:45000, pago:true,
+  bullets:[CAL, "Forrado en cuero vacuno alta calidad", "Cuero con diseño labrado a mano", "Virola de acero", "Base reforzada"], colores:["Negro","Bordó"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Torpedo Cincelado", foto:"p23-1", precio:45000, pago:true,
+  bullets:[CAL, "Forrado en cuero vacuno alta calidad", "Virola de acero cincelada", "Base reforzada"], colores:["Negro","Bordó","Marrón"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Torpedo Cincelado Base y Bolita", foto:"p23-2", precio:59000, pago:true,
+  bullets:[CAL, CUERO, "Labrado a mano", "Virola de alpaca", "Base de alpaca y bolitas de bronce"], colores:["Negro","Bordó"]});
+nuevo({cat:"Mates", tipo:"Torpedos", nombre:"Torpedo Roma Premium", foto:"p24-1", precio:69900, pago:true,
+  bullets:[CAL, "Forrado en cuero vacuno alta calidad", "Cuero con diseño labrado a mano", "Virola y base completa de alpaca", "Doble anillado de bronce"], colores:["Negro"]});
+nuevo({cat:"Mates", tipo:"Criollos y ranchero", nombre:"Criollo Base Cuero Crudo", foto:"p25-1", precio:33000, pago:true,
+  bullets:[CAL, "Pulida", "Base de cuero crudo", "Costura uruguaya"]});
+nuevo({cat:"Mates", tipo:"Criollos y ranchero", nombre:"Coco con Base de Cuero Crudo", foto:"p25-2", precio:34000, pago:true,
+  bullets:[CAL, "Pulida", "Base de cuero crudo", "Costura uruguaya"]});
+nuevo({cat:"Mates", tipo:"Criollos y ranchero", nombre:"Ranchero", foto:"p26-1",
+  fotos:["p26-1-2","p26-1-3","p26-1-4","p26-1-5","p26-1-6"], precio:48000, pago:true,
+  bullets:["Madera de algarrobo", "Clavos de alpaca", "Pintados a mano, 100% artesanal"]});
+
+/* ---------------- BOMBILLAS ---------------- */
+nuevo({cat:"Bombillas", tipo:"Bombillones", nombre:"Bombillón Pico Rey Purinox", foto:"p27-1", precio:33000, pago:true,
+  bullets:["Acero inoxidable Purinox","Filtro tipo lenteja antitapado","Pico rey","Con o sin grabado de Rei Verde","Cebada fluida y sin obstrucciones"]});
+nuevo({cat:"Bombillas", tipo:"Bombillones", nombre:"Bombillón Pico de Loro Purinox", foto:"p27-2", precio:33000, pago:true,
+  bullets:["Acero inoxidable Purinox","Filtro tipo lenteja antitapado","Pico de loro","Con o sin grabado de Rei Verde","Cebada fluida y sin obstrucciones"]});
+nuevo({cat:"Bombillas", tipo:"Bombillones", nombre:"Mini Recto Boca Ancha", foto:"p28-1", precio:28000, pago:true,
+  bullets:["100% alpaca","Filtro tipo coco uruguayo","Boca ancha","Caño trenzado","Dije anillado de bronce"]});
+nuevo({cat:"Bombillas", tipo:"Bombillones", nombre:"Mini Recto Boca Ancha Pico de Bronce", foto:"p28-2", precio:28000, pago:true,
+  bullets:["100% alpaca","Filtro tipo coco uruguayo","Boca ancha","Caño trenzado","Dije anillado y pico de bronce"]});
+nuevo({cat:"Bombillas", tipo:"Bombillones", nombre:"Bombillones 100% Alpaca", foto:"p29-1", precio:28000, pago:true,
+  bullets:["100% alpaca","Caño trenzado/cincelado","Doble dije anillado y pico de bronce","Pico rey, 4 dijes"]});
+
+/* ---------------- GRABADOS ---------------- */
+nuevo({cat:"Grabados", tipo:"Grabados", nombre:"Grabado personalizado en tu mate", foto:"p02-1", precio:15000, badge:"Servicio",
+  bullets:["Nombres, iniciales o diseños especiales","Mandá el diseño lo más exacto y claro posible","Listo en el día o hasta 72 hs, según diseño y pedidos"]});
+
+/* ---------------- ACCESORIOS ---------------- */
+nuevo({cat:"Accesorios", tipo:"Termos", nombre:"Termo Media Manija Inox Negro", foto:"p30-1", precio:32000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Termos", nombre:"Termo Media Manija Inox", foto:"p30-2", precio:32000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Termos", nombre:"Termo System", foto:"p30-3", precio:42000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Materas", nombre:"Matera Eco Cuero", foto:"p30-4", precio:16000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Materas", nombre:"Matera Eco Cuero Croco negra", foto:"p30-5", precio:19000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Materas", nombre:"Matera Eco Cuero Croco marrón", foto:"p30-6", precio:19000, pago:true});
+nuevo({cat:"Accesorios", tipo:"Box y latas", nombre:"Box Regalo Premium", foto:"p31-1", precio:12990, pago:true,
+  bullets:["Presentación elegante y delicada","Interior revestido en tela de pana","Espacio para mate y bombilla","Ideal para armar regalos y sets materos"]});
+nuevo({cat:"Accesorios", tipo:"Box y latas", nombre:"Lata Baldo + 500 g de yerba Baldo", foto:"p31-2", precio:28000, pago:true,
+  bullets:["Diseño exclusivo de Baldo","Fabricada en metal","Ideal para guardar y conservar la yerba","Perfecta para acompañar tu equipo matero"]});
+
+/* ---------------- YERBAS ---------------- */
+function yerba(nombre, foto, marca, desc, tams, badge){
+  nuevo({cat:"Yerbas", tipo:marca, nombre:"Yerba " + nombre, foto:foto, desc:desc, tams:tams, badge:badge});
+}
+yerba("Baldo", "p03-1", "Baldo", "Yerba uruguaya de sabor intenso y equilibrado, molienda fina y excelente rendimiento.", [["1 kg",10590],["500 g",6780],["5 kg",49990]]);
+yerba("Canarias Tradicional", "p03-2", "Canarias", "Yerba uruguaya de sabor intenso y tradicional, molienda fina y carácter marcado.", [["1 kg",10590],["500 g",6780],["250 g",3590],["100 g",2200]]);
+yerba("Esmeralda x Baldo", "p03-3", "Esmeralda", "Yerba uruguaya de sabor suave y equilibrado, molienda fina y excelente rendimiento.", [["1 kg",11890]]);
+yerba("Canarias Té Verde", "p04-1", "Canarias", "Yerba uruguaya con té verde y jengibre. Sabor herbal con notas especiadas, fresca y diferente.", [["1 kg",11590],["500 g",6890]]);
+yerba("Canarias Serena", "p04-2", "Canarias", "Yerba uruguaya de sabor suave y equilibrado, con notas delicadas y perfil más liviano.", [["1 kg",10590],["500 g",6890]]);
+yerba("Canarias Edición Especial", "p04-3", "Canarias", "Yerba uruguaya de edición especial, con sabor intenso y equilibrado.", [["1 kg",12890],["500 g",6990]]);
+yerba("Canarias Suave", "p05-1", "Canarias", "Yerba uruguaya de sabor suave y equilibrado, con un perfil más delicado.", [["1 kg",12890],["500 g",6990]]);
+yerba("Canarias Té Rojo", "p05-2", "Canarias", "Yerba uruguaya con té rojo y centella asiática. Sabor herbal y notas suaves.", [["1 kg",12890]]);
+yerba("Contigo Tradicional x Canarias", "p05-3", "Contigo", "Yerba uruguaya de molienda fina y sabor intenso. Un mate con cuerpo y carácter.", [["1 kg",12890]]);
+yerba("Contigo Compuesta x Canarias", "p06-1", "Contigo", "Yerba compuesta con anís y manzanilla. Sabor herbal con notas dulces y florales.", [["1 kg",12890]]);
+yerba("Verdecita", "p06-2", "Verdecita", "Yerba de molienda fina, despalada, estilo uruguayo. Sabor equilibrado, buena espuma y rendimiento.", [["1 kg",9490],["500 g",5490]]);
+yerba("Hilario Padrón Uruguayo", "p06-3", "Hilario", "Yerba uruguaya sin palo, de molienda fina, sabor suave y notas ahumadas.", [["1 kg",9300],["500 g",5490]]);
+yerba("Rei Verde Tradicional", "p07-1", "Rei Verde", "Yerba brasileña estilo uruguayo, molienda fina, sabor intenso y equilibrado. Buena espuma.", [["1 kg",9290],["3 kg",24990],["500 g",5290],["100 g",1390]]);
+yerba("Rei Verde Premium", "p07-2", "Rei Verde", "Yerba brasileña estilo uruguayo, molienda fina y sabor intenso. Cuerpo, espuma y gran duración.", [["1 kg",10490],["500 g",5990],["100 g",1900]]);
+yerba("Rei Verde Classica", "p07-3", "Rei Verde", "Yerba uruguaya sin palo, de molienda fina, sabor suave y notas ahumadas.", [["1 kg",9290],["500 g",5490]]);
+yerba("Rei Verde Suave", "p08-1", "Rei Verde", "Yerba brasileña estilo uruguayo, sabor suave y equilibrado, para un mate menos intenso.", [["1 kg",10490],["500 g",5990]]);
+yerba("Rei Verde con Palo", "p08-2", "Rei Verde", "Yerba brasileña estilo padrón argentino, con palo y molienda fina. Sabor equilibrado.", [["1 kg",10490],["500 g",5990]]);
+yerba("Rei Verde Compuesta", "p08-3", "Rei Verde", "Yerba brasileña compuesta con hierbas naturales. Perfil herbal y sabor equilibrado.", [["500 g",6890]]);
+yerba("Rei Verde Orgánica", "p09-1", "Rei Verde", "Yerba brasileña orgánica certificada, de molienda fina y 24 meses de estacionamiento.", [["500 g",7890]]);
+yerba("Rei Verde Tereré Naranja con Menta", "p09-2", "Rei Verde", "Yerba brasileña saborizada con naranja y menta. Cítrica y refrescante, ideal para tereré.", [["250 g",5490]]);
+yerba("Rei Verde Tereré Limón con Menta", "p09-3", "Rei Verde", "Yerba brasileña saborizada con limón y menta. Cítrica y refrescante, ideal para tereré.", [["250 g",5490]]);
+yerba("Rei Verde Tereré Ananá con Menta", "p10-1", "Rei Verde", "Yerba brasileña saborizada con ananá y menta. Frutal, dulce y refrescante, ideal para tereré.", [["250 g",5490]]);
+yerba("Emperatriz del Monte", "p10-2", "Emperatriz del Monte", "Yerba argentina agroecológica, despalada, de molienda tipo uruguaya. 18 meses de estacionamiento.", [["500 g",5490]], "Sin TACC");
+yerba("Cósmico", "p10-3", "Cósmico", "Yerba argentina con palo, de sabor equilibrado y molienda tradicional.", [["500 g",6490]]);
+yerba("Barão Tradicional", "p11-1", "Barão", "Yerba brasileña de molienda fina para chimarrão. Herbal intenso, fresco y ligeramente tostado.", [["1 kg",9490],["500 g",6290]]);
+yerba("Barão Compuesta", "p11-2", "Barão", "Yerba brasileña compuesta, estilo uruguayo. De perfil herbal y aromático.", [["500 g",6990]]);
+yerba("Barão Tereré con Menta", "p11-3", "Barão", "Yerba brasileña molida para tereré, con menta y boldo. Herbal intenso y refrescante.", [["500 g",7490]]);
+yerba("Barão Tereré con Ananá", "p12-1", "Barão", "Yerba brasileña para tereré con ananá y menta. Frutal y refrescante, ideal bien fría.", [["500 g",7490]]);
+yerba("Barão Tereré con Lima", "p12-2", "Barão", "Yerba brasileña para tereré con lima y menta. Cítrica y refrescante, ideal bien fría.", [["500 g",7490]]);
+yerba("Pindaré", "p12-3", "Pindaré", "Yerba brasileña de molienda fina, estilo uruguayo y sin palo. Sabor suave y gran duración.", [["1 kg",9990],["500 g",6350],["100 g",1800]]);
+yerba("Pindaré con Palo", "p13-1", "Pindaré", "Yerba brasileña de padrón argentino, con palo y molienda tradicional. Cebada suave y equilibrada.", [["500 g",6490]]);
+yerba("Sara Tradicional", "p13-2", "Sara", "Yerba brasileña estilo uruguayo, de sabor intenso. Amargor característico y mucha espuma.", [["1 kg",12490],["500 g",6690]]);
+yerba("Sara Suave", "p13-3", "Sara", "Yerba brasileña de molienda fina, con un perfil más suave y menos amargo.", [["1 kg",12490],["500 g",6690]]);
+yerba("Sara Cúrcuma y Pimienta", "p14-1", "Sara", "Yerba brasileña estilo uruguayo con cúrcuma y pimienta negra. Herbal, tostada y con toque especiado.", [["500 g",9290],["Promo 1 kg",17580]], "Promo 1 kg");
+yerba("Sara Coco", "p14-2", "Sara", "Yerba brasileña saborizada con coco. Aroma tropical, notas dulces y amargor suave.", [["500 g",9290],["Promo 1 kg",17580]], "Promo 1 kg");
+yerba("Sara Frutos Rojos", "p14-3", "Sara", "Yerba brasileña con frutilla, frambuesa y mora deshidratadas. Frutal, con un toque de acidez.", [["500 g",9290],["Promo 1 kg",17580]], "Promo 1 kg");
+
+var PRECIO_GRABADO = 15000, PRECIO_BOMBILLA_LORO = 33000;
+var CAJAS_REGALO = ["Ninguna", "Criolla", "Deluxe"];
+
+/* ---------------- utilidades ---------------- */
+function $(id){ return document.getElementById(id); }
+function plata(n){ return "$" + n.toLocaleString("es-AR", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function buscar(id){ return productos.filter(function(x){ return x.id === id; })[0]; }
+function precioDe(p, v){ return p.tams ? p.tams[v || 0][1] : p.precio; }
+function precioBase(p){ return precioDe(p, 0); }
+function precioItem(p, i){
+  return precioDe(p, i.v) + (i.g ? PRECIO_GRABADO : 0) + (i.b ? PRECIO_BOMBILLA_LORO : 0);
+}
+function fotoKeySrc(k){ return (window.FOTOS && window.FOTOS[k]) || ("img/" + k + ".jpg"); }
+function fotoSrc(p){ return fotoKeySrc(p.foto); }
+function fotosDe(p){ return [p.foto].concat(p.fotos || []); }
+function img(p){ return '<img src="' + fotoSrc(p) + '" alt="' + p.nombre + '" loading="lazy">'; }
+function titulo(p){ return p.tams ? p.nombre + " " + p.tams[0][0] : p.nombre; }
+
+/* ---------------- estado ---------------- */
+var catActual = "Todos", tiposSel = [], orden = "dest", mostrando = 12, verTodosTipos = false;
+
+var carrito = [];
+try { carrito = JSON.parse(localStorage.getItem("entremates-carrito") || "[]"); } catch(e){}
+carrito = carrito.filter(function(i){ return buscar(i.id); });
+function guardar(){ try { localStorage.setItem("entremates-carrito", JSON.stringify(carrito)); } catch(e){} }
+
+/* ---------------- filtros ---------------- */
+function enCategoria(c){
+  return productos.filter(function(p){ return c === "Todos" || p.cat === c; });
+}
+
+function dibujarCategorias(){
+  var h = '<li><button data-c="Todos" class="'+(catActual === "Todos" ? "on" : "")+'">Todos los productos <small>('+productos.length+')</small></button></li>';
+  CATS.forEach(function(c){
+    h += '<li><button data-c="'+c+'" class="'+(catActual === c ? "on" : "")+'">'+c+' <small>('+enCategoria(c).length+')</small></button></li>';
+  });
+  $("cats").innerHTML = h;
+  var f = '<li><button class="lnk" data-c="Todos">Todos los productos</button></li>';
+  CATS.forEach(function(c){ f += '<li><button class="lnk" data-c="'+c+'">'+c+'</button></li>'; });
+  $("f-cats").innerHTML = f;
+}
+
+function dibujarTipos(){
+  if(catActual === "Todos"){ $("g-tipo").style.display = "none"; return; }
+  var cuenta = {}, orden = [];
+  enCategoria(catActual).forEach(function(p){
+    if(!cuenta[p.tipo]){ cuenta[p.tipo] = 0; orden.push(p.tipo); }
+    cuenta[p.tipo]++;
+  });
+  if(catActual === "Yerbas") orden.sort();
+  if(orden.length < 2){ $("g-tipo").style.display = "none"; return; }
+  $("g-tipo").style.display = "block";
+  $("t-tipo").textContent = catActual === "Yerbas" ? "Marca" : "Tipo";
+  var lista = (verTodosTipos || orden.length <= 7) ? orden : orden.slice(0, 6);
+  $("tipos").innerHTML = lista.map(function(n){
+    return '<li><button data-t="'+n+'" class="'+(tiposSel.indexOf(n) >= 0 ? "on" : "")+'">'+n+' <small>('+cuenta[n]+')</small></button></li>';
+  }).join("");
+  $("ver-tipos").style.display = orden.length > 7 ? "inline" : "none";
+  $("ver-tipos").textContent = verTodosTipos ? "Ver menos" : "Ver todos";
+}
+
+function filtrados(){
+  var r = productos.filter(function(p){
+    if(catActual !== "Todos" && p.cat !== catActual) return false;
+    if(tiposSel.length && tiposSel.indexOf(p.tipo) < 0) return false;
+    return true;
+  });
+  if(orden === "dest") r.sort(function(a,b){ return CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || a.id - b.id; });
+  if(orden === "menor") r.sort(function(a,b){ return precioBase(a) - precioBase(b); });
+  if(orden === "mayor") r.sort(function(a,b){ return precioBase(b) - precioBase(a); });
+  if(orden === "az") r.sort(function(a,b){ return titulo(a).localeCompare(titulo(b), "es"); });
+  if(orden === "za") r.sort(function(a,b){ return titulo(b).localeCompare(titulo(a), "es"); });
+  return r;
+}
+
+function dibujarGrilla(){
+  var lista = filtrados(), h = "";
+  lista.slice(0, mostrando).forEach(function(p){
+    var precio = precioBase(p);
+    var extra = "";
+    if(p.pago){
+      extra = '<div class="p-transf"><b>'+plata(precio * 0.9)+'</b> con Transferencia</div>' +
+              '<div class="p-cuotas">3 cuotas sin interés de '+plata(precio / 3)+'</div>';
+    } else if(p.tams && p.tams.length > 1){
+      extra = '<div class="p-nota">Disponible en ' + p.tams.length + ' tamaños</div>';
+    }
+    h += '<div class="card">' +
+      '<div class="foto" data-ver="'+p.id+'">' + (p.badge ? '<div class="labels"><span class="lbl">'+p.badge+'</span></div>' : '') + img(p) + '</div>' +
+      '<h3 data-ver="'+p.id+'">'+titulo(p)+'</h3>' +
+      '<div class="p-lista">'+plata(precio)+'</div>' + extra +
+      '<div class="espacio"></div>' +
+      '<button class="btn-add" data-add="'+p.id+'">Agregar al carrito</button>' +
+      '<button class="btn-comprar" data-ver="'+p.id+'">Comprar</button>' +
+    '</div>';
+  });
+  $("grid").innerHTML = h || '<p class="sin">No hay productos con esos filtros.</p>';
+  $("mas").style.display = lista.length > mostrando ? "block" : "none";
+  $("cuenta").textContent = lista.length + (lista.length === 1 ? " producto" : " productos");
+  var nombre = catActual === "Todos" ? "Todos los productos" : catActual;
+  $("titulo").textContent = nombre; $("miga").textContent = nombre;
+  var n = (catActual !== "Todos" ? 1 : 0) + tiposSel.length;
+  $("n-filtros").textContent = n; $("n-filtros").style.display = n ? "grid" : "none";
+}
+
+function repintar(){ dibujarCategorias(); dibujarTipos(); dibujarGrilla(); }
+function elegirCategoria(c){ catActual = c; tiposSel = []; verTodosTipos = false; mostrando = 12; repintar(); }
+
+$("cats").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(b) elegirCategoria(b.dataset.c);
+});
+$("f-cats").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  elegirCategoria(b.dataset.c); window.scrollTo({top:0, behavior:"smooth"});
+});
+$("tipos").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  var t = b.dataset.t, i = tiposSel.indexOf(t);
+  if(i >= 0) tiposSel.splice(i, 1); else tiposSel.push(t);
+  mostrando = 12; repintar();
+});
+$("ver-tipos").onclick = function(){ verTodosTipos = !verTodosTipos; dibujarTipos(); };
+$("limpiar").onclick = function(){ elegirCategoria("Todos"); };
+$("orden").onchange = function(){ orden = this.value; dibujarGrilla(); };
+$("btn-mas").onclick = function(){ mostrando += 12; dibujarGrilla(); };
+
+function irInicio(e){ e.preventDefault(); cerrarTodo(); elegirCategoria("Todos"); $("orden").value = "dest"; orden = "dest"; window.scrollTo({top:0, behavior:"smooth"}); }
+$("inicio").onclick = irInicio; $("logo").onclick = irInicio; $("miga-inicio").onclick = irInicio;
+
+/* ---------------- paneles (filtros, ficha, carrito) ---------------- */
+function velo(){
+  var abierto = $("filtros").classList.contains("on") || $("detalle").classList.contains("on") || $("carrito").classList.contains("on");
+  $("velo").classList.toggle("on", abierto);
+}
+function abrirFiltros(){ $("filtros").classList.add("on"); velo(); }
+function cerrarFiltros(){ $("filtros").classList.remove("on"); velo(); }
+function abrirCarrito(){ $("carrito").classList.add("on"); velo(); }
+function cerrarCarrito(){ $("carrito").classList.remove("on"); velo(); }
+function cerrarDetalle(){ $("detalle").classList.remove("on"); velo(); }
+function cerrarTodo(){ $("filtros").classList.remove("on"); $("detalle").classList.remove("on"); $("carrito").classList.remove("on"); velo(); }
+
+$("btn-filtros").onclick = abrirFiltros;
+$("cerrar-filtros").onclick = cerrarFiltros;
+$("x-filtros").onclick = cerrarFiltros;
+$("abrir").onclick = abrirCarrito;
+$("cerrar-cart").onclick = cerrarCarrito;
+$("cerrar-det").onclick = cerrarDetalle;
+$("velo").onclick = cerrarTodo;
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") cerrarTodo();
+  if($("detalle").classList.contains("on")){
+    if(e.key === "ArrowLeft") moverFoto(-1);
+    if(e.key === "ArrowRight") moverFoto(1);
+  }
+});
+
+/* ---------------- ficha del producto ---------------- */
+var abierto = null, cantDet = 1, tamSel = 0, colSel = 0, fotoIdx = 0;
+var grabadoSel = false, bombillaSel = false, cajaSel = "Ninguna";
+
+$("grid").addEventListener("click", function(e){
+  var add = e.target.closest("[data-add]");
+  if(add){ agregar(+add.dataset.add, 0, 0, 1); return; }
+  var ver = e.target.closest("[data-ver]");
+  if(ver) abrirDetalle(+ver.dataset.ver);
+});
+
+function moverFoto(delta){
+  if(!abierto) return;
+  var gal = fotosDe(abierto);
+  if(gal.length <= 1) return;
+  fotoIdx = (fotoIdx + delta + gal.length) % gal.length;
+  dibujarFotoDetalle();
+}
+
+function dibujarFotoDetalle(){
+  var gal = fotosDe(abierto), src = fotoKeySrc(gal[fotoIdx]);
+  var nav = gal.length > 1 ?
+    '<button type="button" class="gal-nav gal-prev" id="gal-prev" aria-label="Foto anterior">&#8249;</button>' +
+    '<button type="button" class="gal-nav gal-next" id="gal-next" aria-label="Foto siguiente">&#8250;</button>' +
+    '<span class="gal-count">' + (fotoIdx + 1) + ' / ' + gal.length + '</span>' : '';
+  $("d-foto").innerHTML = '<img src="' + src + '" alt="' + abierto.nombre + '">' + nav;
+}
+
+$("d-foto").addEventListener("click", function(e){
+  if(e.target.closest("#gal-prev")) moverFoto(-1);
+  if(e.target.closest("#gal-next")) moverFoto(1);
+});
+
+function abrirDetalle(id){
+  var p = buscar(id);
+  abierto = p; cantDet = 1; tamSel = 0; colSel = 0; fotoIdx = 0;
+  grabadoSel = false; bombillaSel = false; cajaSel = "Ninguna";
+  $("q-num").textContent = 1;
+  dibujarFotoDetalle();
+  $("d-nombre").textContent = p.nombre;
+  $("d-desc").textContent = p.desc || "";
+  $("d-desc").style.display = p.desc ? "block" : "none";
+  $("d-specs").innerHTML = (p.bullets || []).map(function(b){ return '<li>' + b + '</li>'; }).join("");
+  $("d-specs").style.display = p.bullets ? "block" : "none";
+  dibujarOpciones();
+  $("detalle").classList.add("on"); velo();
+}
+
+function dibujarOpciones(){
+  var p = abierto;
+  var unitario = precioDe(p, tamSel) + (p.cat === "Mates" ? (grabadoSel ? PRECIO_GRABADO : 0) + (bombillaSel ? PRECIO_BOMBILLA_LORO : 0) : 0);
+  $("d-precio").textContent = plata(unitario);
+  if(p.tams){
+    $("d-tams").style.display = "block";
+    $("d-tams").innerHTML = '<div class="opc-t">Tamaño</div><div class="chips">' + p.tams.map(function(t, i){
+      return '<button class="chip '+(i === tamSel ? "on" : "")+'" data-i="'+i+'">'+t[0]+'</button>';
+    }).join("") + '</div>';
+  } else { $("d-tams").style.display = "none"; }
+  if(p.colores){
+    $("d-colores").style.display = "block";
+    $("d-colores").innerHTML = '<div class="opc-t">Color: <b>'+p.colores[colSel]+'</b></div><div class="chips">' + p.colores.map(function(c, i){
+      return '<button class="dot '+(i === colSel ? "on" : "")+'" data-i="'+i+'" title="'+c+'" aria-label="'+c+'" style="background:'+COLORES[c]+'"></button>';
+    }).join("") + '</div>';
+  } else { $("d-colores").style.display = "none"; }
+  if(p.cat === "Mates"){
+    $("d-extras").style.display = "block";
+    $("d-extras").innerHTML =
+      '<div class="opc"><div class="opc-t">Grabado personalizado</div><div class="chips">' +
+        '<button type="button" class="chip '+(!grabadoSel ? "on" : "")+'" data-grabado="no">No</button>' +
+        '<button type="button" class="chip '+(grabadoSel ? "on" : "")+'" data-grabado="si">Sí (+$15.000)</button>' +
+      '</div></div>' +
+      '<div class="opc"><div class="opc-t">Bombilla de loro</div><div class="chips">' +
+        '<button type="button" class="chip '+(!bombillaSel ? "on" : "")+'" data-bombilla="no">No</button>' +
+        '<button type="button" class="chip '+(bombillaSel ? "on" : "")+'" data-bombilla="si">Sí (+$33.000)</button>' +
+      '</div></div>' +
+      '<div class="opc"><div class="opc-t">Caja de regalo personalizada</div><div class="chips">' +
+        CAJAS_REGALO.map(function(op){
+          return '<button type="button" class="chip '+(cajaSel === op ? "on" : "")+'" data-caja="'+op+'">'+op+'</button>';
+        }).join("") +
+      '</div></div>';
+  } else {
+    $("d-extras").style.display = "none";
+    $("d-extras").innerHTML = "";
+  }
+}
+$("d-tams").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return; tamSel = +b.dataset.i; dibujarOpciones();
+});
+$("d-colores").addEventListener("click", function(e){
+  var b = e.target.closest(".dot"); if(!b) return;
+  colSel = +b.dataset.i;
+  if(abierto && abierto.colorFotos){
+    var colNombre = abierto.colores[colSel];
+    if(colNombre in abierto.colorFotos){
+      fotoIdx = abierto.colorFotos[colNombre];
+      dibujarFotoDetalle();
+    }
+  }
+  dibujarOpciones();
+});
+$("d-extras").addEventListener("click", function(e){
+  var g = e.target.closest("[data-grabado]");
+  if(g){ grabadoSel = g.dataset.grabado === "si"; dibujarOpciones(); return; }
+  var b = e.target.closest("[data-bombilla]");
+  if(b){ bombillaSel = b.dataset.bombilla === "si"; dibujarOpciones(); return; }
+  var c = e.target.closest("[data-caja]");
+  if(c){ cajaSel = c.dataset.caja; dibujarOpciones(); }
+});
+$("q-menos").onclick = function(){ if(cantDet > 1){ cantDet--; $("q-num").textContent = cantDet; } };
+$("q-mas").onclick = function(){ cantDet++; $("q-num").textContent = cantDet; };
+$("d-add").onclick = function(){
+  agregar(abierto.id, tamSel, colSel, cantDet, grabadoSel, bombillaSel, cajaSel);
+  cerrarDetalle(); abrirCarrito();
+};
+
+/* ---------------- carrito ---------------- */
+function agregar(id, v, c, cant, g, b, x){
+  var grab = !!g, bomb = !!b, caja = x || "Ninguna";
+  var ya = carrito.filter(function(item){
+    return item.id === id && item.v === v && item.c === c && !!item.g === grab && !!item.b === bomb && (item.x || "Ninguna") === caja;
+  })[0];
+  if(ya) ya.cant += cant; else carrito.push({id:id, v:v, c:c, cant:cant, g:grab, b:bomb, x:caja});
+  guardar(); dibujarCarrito(); avisar("¡Agregado al carrito!");
+}
+
+function detalleLinea(p, i){
+  var d = [];
+  if(p.tams) d.push(p.tams[i.v][0]);
+  if(p.colores) d.push(p.colores[i.c]);
+  if(i.g) d.push("Grabado personalizado: Sí (+$15.000)");
+  if(i.b) d.push("Bombilla de loro: Sí (+$33.000)");
+  if(i.x && i.x !== "Ninguna") d.push("Caja de regalo personalizada: " + i.x);
+  return d.join(" · ");
+}
+
+function dibujarCarrito(){
+  var total = 0, unidades = 0, h = "";
+  carrito.forEach(function(i, n){
+    var p = buscar(i.id), sub = precioItem(p, i) * i.cant, d = detalleLinea(p, i);
+    total += sub; unidades += i.cant;
+    h += '<div class="linea"><div class="mini">'+img(p)+'</div>' +
+      '<div><h4>'+p.nombre+'</h4>' + (d ? '<div class="var">'+d+'</div>' : '') + '<div class="sub">'+plata(sub)+'</div>' +
+      '<div class="cant"><button data-a="m" data-n="'+n+'">-</button>'+i.cant+'<button data-a="p" data-n="'+n+'">+</button></div></div>' +
+      '<button class="quitar" data-a="q" data-n="'+n+'">quitar</button></div>';
+  });
+  $("lista").innerHTML = h || '<p class="vacio">El carrito de compras está vacío.</p>';
+  $("n-cart").textContent = unidades;
+  $("total").textContent = plata(total);
+  $("pedir").disabled = !carrito.length;
+}
+
+$("lista").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-a]"); if(!b) return;
+  var n = +b.dataset.n, it = carrito[n];
+  if(b.dataset.a === "p") it.cant++;
+  if(b.dataset.a === "m") it.cant--;
+  if(b.dataset.a === "q" || it.cant <= 0) carrito.splice(n, 1);
+  guardar(); dibujarCarrito();
+});
+
+$("pedir").onclick = function(){
+  if(!carrito.length) return;
+  var msg = "Hola! Quiero hacer este pedido:\n\n", total = 0;
+  carrito.forEach(function(i){
+    var p = buscar(i.id), sub = precioItem(p, i) * i.cant, d = detalleLinea(p, i);
+    msg += "- " + i.cant + " x " + p.nombre + (d ? " (" + d + ")" : "") + " - " + plata(sub) + "\n";
+    total += sub;
+  });
+  msg += "\nTotal: " + plata(total) + "\n\nCómo seguimos con el pago y el envío?";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+};
+
+var tt;
+function avisar(t){
+  var el = $("aviso"); el.textContent = t; el.classList.add("on");
+  clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove("on"); }, 1500);
+}
+
+repintar(); dibujarCarrito();
+</script>
+</body>
+</html>
